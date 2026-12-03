@@ -86,43 +86,54 @@ async function main() {
             assignments.push(await saveAssignment(tx, lessons[0].id, cohort.assessments[index], index));
         }
 
-        for (let index = 0; index < cohort.learners.length; index++) {
-            const record = cohort.learners[index];
+        const learners = cohort.learners.map((record, index) => {
             const label = String(index + 1).padStart(2, "0");
-            const parentId = `${prefix}-parent-${label}`;
-            const studentId = `${prefix}-student-${label}`;
-            await tx.parent.upsert({
-                where: { id: parentId },
-                create: {
-                    id: parentId, username: index === 0 ? parentUsername : `oulad-parent-${label}`,
-                    name: "Preview guardian", surname: label, address: unspecified, phone: `Unavailable (${prefix}-${label})`,
-                },
-                update: {},
-            });
-            await tx.student.upsert({
-                where: { id: studentId },
-                create: {
-                    id: studentId, username: index === 0 ? studentUsername : `oulad-learner-${label}`,
-                    name: "Learner", surname: label, address: unspecified, bloodType: unspecified,
-                    birthday: placeholderBirthday, classId: course.id, gradeId: grade.id, parentId,
-                    sex: record.sex === "MALE" ? UserSex.MALE : UserSex.FEMALE,
-                },
-                update: {},
-            });
-            for (let assessmentIndex = 0; assessmentIndex < assignments.length; assessmentIndex++) {
-                const assignment = assignments[assessmentIndex];
-                const score = record.scores[assessmentIndex];
-                const existing = await tx.result.findFirst({
-                    where: { studentId, assignmentId: assignment.id },
-                    select: { id: true, score: true },
-                });
+            const parent: Prisma.ParentCreateManyInput = {
+                id: `${prefix}-parent-${label}`,
+                username: index === 0 ? parentUsername : `oulad-parent-${label}`,
+                name: "Preview guardian", surname: label, address: unspecified, phone: `Unavailable (${prefix}-${label})`,
+            };
+            const student: Prisma.StudentCreateManyInput = {
+                id: `${prefix}-student-${label}`,
+                username: index === 0 ? studentUsername : `oulad-learner-${label}`,
+                name: "Learner", surname: label, address: unspecified, bloodType: unspecified,
+                birthday: placeholderBirthday, classId: course.id, gradeId: grade.id, parentId: parent.id,
+                sex: record.sex === "MALE" ? UserSex.MALE : UserSex.FEMALE,
+            };
+            return { parent, student, scores: record.scores };
+        });
+        await tx.parent.createMany({ data: learners.map(({ parent }) => parent), skipDuplicates: true });
+        await tx.student.createMany({ data: learners.map(({ student }) => student), skipDuplicates: true });
+
+        const studentIds = learners.map(({ student }) => student.id);
+        const assignmentIds = assignments.map(({ id }) => id);
+        const studentCount = await tx.student.count({ where: { id: { in: studentIds } } });
+        if (studentCount !== learners.length) {
+            throw new Error("An imported learner username belongs to another profile.");
+        }
+
+        const existingResults = await tx.result.findMany({
+            where: { studentId: { in: studentIds }, assignmentId: { in: assignmentIds } },
+            orderBy: { id: "asc" },
+            select: { id: true, studentId: true, assignmentId: true, score: true },
+        });
+        const byAssignment = new Map(existingResults.reverse().map((result) => [
+            `${result.studentId}:${result.assignmentId}`, result,
+        ]));
+        const newResults: Prisma.ResultCreateManyInput[] = [];
+        for (const { student, scores } of learners) {
+            for (let index = 0; index < assignments.length; index++) {
+                const assignmentId = assignments[index].id;
+                const score = scores[index];
+                const existing = byAssignment.get(`${student.id}:${assignmentId}`);
                 if (!existing) {
-                    await tx.result.create({ data: { studentId, assignmentId: assignment.id, score } });
+                    newResults.push({ studentId: student.id, assignmentId, score });
                 } else if (existing.score !== score) {
                     await tx.result.update({ where: { id: existing.id }, data: { score } });
                 }
             }
         }
+        if (newResults.length) await tx.result.createMany({ data: newResults });
 
         const logins = [];
         for (const { account, password, passwordHash } of accountCandidates) {
@@ -141,7 +152,7 @@ async function main() {
             logins.push({ role: account.role, username: account.username, password: existing ? null : password });
         }
         return logins;
-    }, { isolationLevel: "Serializable", timeout: 20000 });
+    }, { isolationLevel: "Serializable", timeout: 60000 });
 
     console.log(JSON.stringify({
         className: ouladClassName,
