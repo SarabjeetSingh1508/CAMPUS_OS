@@ -22,7 +22,7 @@ export default function AuthForm({ signup = false }: { signup?: boolean }) {
         <main className="flex min-h-screen items-center justify-center bg-lamaSkyLight p-4">
             <form action={action} className="flex w-full max-w-sm flex-col gap-4 rounded-md bg-white p-8 shadow-xl">
                 <h1 className="flex items-center gap-2 text-xl font-bold">
-                    <Image src="/logo.png" alt="" width={24} height={24} /> SmartCampus
+                    <Image src="/logo.png" alt="" width={24} height={24} /> CAMPUS OS
                 </h1>
                 <h2 className="text-gray-600">{signup ? "Create a student account" : "Sign in to your account"}</h2>
                 {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
@@ -46,6 +46,7 @@ export default function AuthForm({ signup = false }: { signup?: boolean }) {
                 <Link className="text-sm text-blue-700 underline" href={signup ? "/sign-in" : "/sign-up"}>
                     {signup ? "Already have an account? Sign in" : "Create a student account"}
                 </Link>
+                <Link className="text-sm text-gray-600 hover:underline" href="/">Back to CAMPUS OS</Link>
             </form>
         </main>
     );
