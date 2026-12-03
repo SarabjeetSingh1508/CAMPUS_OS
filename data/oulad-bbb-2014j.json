@@ -1,0 +1,274 @@
+{
+  "module": "BBB",
+  "presentation": "2014J",
+  "archiveSha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+  "assessments": [
+    {
+      "sourceId": 15020,
+      "dueDay": 19,
+      "weight": 0
+    },
+    {
+      "sourceId": 15021,
+      "dueDay": 54,
+      "weight": 10
+    },
+    {
+      "sourceId": 15022,
+      "dueDay": 110,
+      "weight": 20
+    },
+    {
+      "sourceId": 15023,
+      "dueDay": 152,
+      "weight": 35
+    },
+    {
+      "sourceId": 15024,
+      "dueDay": 201,
+      "weight": 35
+    }
+  ],
+  "learners": [
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        60,
+        72,
+        62,
+        62
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        57,
+        59,
+        56,
+        52
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        74,
+        69,
+        74,
+        70
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        80,
+        63,
+        25,
+        40
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        70,
+        72,
+        78,
+        50
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        70,
+        71,
+        69,
+        65
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        78,
+        84,
+        72,
+        78
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        68,
+        76,
+        68,
+        66
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        88,
+        85,
+        72,
+        74
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        90,
+        83,
+        84,
+        74
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        54,
+        48,
+        45,
+        50
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        60,
+        55,
+        48,
+        53
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        89,
+        69,
+        62,
+        77
+      ]
+    },
+    {
+      "sex": "MALE",
+      "scores": [
+        100,
+        40,
+        48,
+        60,
+        41
+      ]
+    },
+    {
+      "sex": "MALE",
+      "scores": [
+        1,
+        65,
+        68,
+        68,
+        75
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        86,
+        88,
+        92,
+        83
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        85,
+        65,
+        67,
+        67
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        80,
+        84,
+        86,
+        88
+      ]
+    },
+    {
+      "sex": "MALE",
+      "scores": [
+        1,
+        45,
+        63,
+        88,
+        93
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        70,
+        67,
+        65,
+        49
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        40,
+        45,
+        30,
+        37
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        74,
+        71,
+        65,
+        60
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        1,
+        45,
+        45,
+        45,
+        55
+      ]
+    },
+    {
+      "sex": "FEMALE",
+      "scores": [
+        100,
+        40,
+        40,
+        60,
+        60
+      ]
+    }
+  ]
+}
