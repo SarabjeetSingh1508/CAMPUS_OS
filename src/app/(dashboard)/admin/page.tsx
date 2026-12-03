@@ -7,8 +7,9 @@ import EventCalenderContainer from "@/components/EventCalenderContainer"
 import FinanceChart from "@/components/FinanceChart"
 import UserCard from "@/components/UserCard"
 
-const AdminPage = async ({ searchParams }: { searchParams: { [key: string]: string | undefined } }) => {
+const AdminPage = async ({ searchParams }: { searchParams: Promise<{ [key: string]: string | undefined }> }) => {
   await requirePageAccess("/admin");
+  const filters = await searchParams;
   return (
     <div className='p-4 flex gap-4 flex-col md:flex-row'>
       {/* left */}
@@ -40,7 +41,7 @@ const AdminPage = async ({ searchParams }: { searchParams: { [key: string]: stri
       </div>
       {/* Right */}
       <div className="w-full lg:w-1/3 flex flex-col gap-8">
-        <EventCalenderContainer searchParams={searchParams} />
+        <EventCalenderContainer searchParams={filters} />
         <Announcements />
       </div>
     </div>

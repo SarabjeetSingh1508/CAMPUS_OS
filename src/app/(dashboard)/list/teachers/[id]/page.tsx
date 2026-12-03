@@ -12,11 +12,12 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 const SingleTeacherPage = async ({
-    params: { id },
+    params,
 }: {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 }) => {
     const { role } = await requirePageAccess("/list/teachers");
+    const { id } = await params;
     const teacher: (Teacher & { _count: { subjects: number; lessons: number; classes: number; } }) | null = await prisma.teacher.findUnique({
         where: { id },
         include: {

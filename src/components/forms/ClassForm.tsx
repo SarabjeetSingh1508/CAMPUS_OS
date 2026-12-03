@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import InputField from "../InputField";
 import { classSchema, ClassSchema, subjectschema, Subjectschema } from "@/lib/formValidationSchema";
 import { createClass, createSubject, updateClass, updateSubject } from "@/lib/actions";
-import { useFormState } from "react-dom";
+import { startTransition, useActionState } from "react";
 import { Dispatch, SetStateAction, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
@@ -31,14 +31,14 @@ const ClassForm = ({
         resolver: zodResolver(classSchema) as any,
     });
 
-    const [state, formAction] = useFormState(type === "create" ? createClass : updateClass, {
+    const [state, formAction] = useActionState(type === "create" ? createClass : updateClass, {
         success: false,
         error: false
     });
 
     const onSubmit = handleSubmit(data => {
         console.log(data);
-        formAction(data)
+        startTransition(() => formAction(data));
     });
 
     const router = useRouter()
@@ -49,7 +49,7 @@ const ClassForm = ({
             setOpen(false);
             router.refresh();
         }
-    }, [state]);
+    }, [state, router, setOpen, type]);
 
     const { teachers, grades } = relatedData;
 

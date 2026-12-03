@@ -1,6 +1,6 @@
 # 🎓 College Management System
 
-A full-stack, role-based College Management System built with **Next.js 14**, **TypeScript**, **Prisma ORM**, **PostgreSQL**, and **database-backed authentication**.
+A full-stack, role-based College Management System built with **Next.js 16**, **TypeScript**, **Prisma ORM**, **PostgreSQL**, and **database-backed authentication**.
 
 ---
 
@@ -23,7 +23,7 @@ College Management System is a modern, responsive web application designed to st
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Authentication**: Username and password with PostgreSQL-backed sessions
 - **Database & ORM**: [PostgreSQL](https://www.postgresql.org/) & [Prisma ORM](https://www.prisma.io/)

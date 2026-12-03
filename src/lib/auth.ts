@@ -13,13 +13,13 @@ function hashToken(token: string) {
     return createHash("sha256").update(token).digest("hex");
 }
 
-function readTokenHash() {
-    const token = cookies().get(cookieName)?.value;
+async function readTokenHash() {
+    const token = (await cookies()).get(cookieName)?.value;
     return token && /^[a-zA-Z0-9_-]{43}$/.test(token) ? hashToken(token) : undefined;
 }
 
 export const getCurrentUser = cache(async () => {
-    const tokenHash = readTokenHash();
+    const tokenHash = await readTokenHash();
     if (!tokenHash) return null;
 
     const session = await prisma.authSession.findUnique({
@@ -59,7 +59,7 @@ export async function requirePageAccess(route: keyof typeof routeAccessMap) {
 export async function createSession(tx: Prisma.TransactionClient, accountId: string) {
     const token = randomBytes(32).toString("base64url");
     const expiresAt = new Date(Date.now() + sessionDuration);
-    const previousTokenHash = readTokenHash();
+    const previousTokenHash = await readTokenHash();
 
     await tx.authSession.deleteMany({
         where: {
@@ -73,8 +73,8 @@ export async function createSession(tx: Prisma.TransactionClient, accountId: str
     return { token, expiresAt };
 }
 
-export function setSessionCookie({ token, expiresAt }: Awaited<ReturnType<typeof createSession>>) {
-    cookies().set(cookieName, token, {
+export async function setSessionCookie({ token, expiresAt }: Awaited<ReturnType<typeof createSession>>) {
+    (await cookies()).set(cookieName, token, {
         expires: expiresAt,
         httpOnly: true,
         sameSite: "lax",
@@ -84,7 +84,7 @@ export function setSessionCookie({ token, expiresAt }: Awaited<ReturnType<typeof
 }
 
 export async function clearSession() {
-    const tokenHash = readTokenHash();
+    const tokenHash = await readTokenHash();
     if (tokenHash) await prisma.authSession.deleteMany({ where: { tokenHash } });
-    cookies().delete(cookieName);
+    (await cookies()).delete(cookieName);
 }

@@ -11,7 +11,7 @@ import {
   createLesson,
   updateLesson,
 } from "@/lib/actions";
-import { useFormState } from "react-dom";
+import { startTransition, useActionState } from "react";
 import { Dispatch, SetStateAction, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
@@ -35,7 +35,7 @@ const LessonForm = ({
     resolver: zodResolver(lessonSchema) as any,
   });
 
-  const [state, formAction] = useFormState(
+  const [state, formAction] = useActionState(
     type === "create" ? createLesson : updateLesson,
     {
       success: false,
@@ -44,7 +44,7 @@ const LessonForm = ({
   );
 
   const onSubmit = handleSubmit((data) => {
-    formAction(data);
+    startTransition(() => formAction(data));
   });
 
   const router = useRouter();

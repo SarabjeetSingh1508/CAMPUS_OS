@@ -6,7 +6,7 @@ import InputField from "../InputField";
 import Image from "next/image";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { studentSchema, StudentSchema, } from "@/lib/formValidationSchema";
-import { useFormState } from "react-dom";
+import { startTransition, useActionState } from "react";
 import { createStudent, updateStudent, } from "@/lib/actions";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
@@ -33,7 +33,7 @@ const StudentForm = ({
 
     const [img, setImg] = useState<any>();
 
-    const [state, formAction] = useFormState(
+    const [state, formAction] = useActionState(
         type === "create" ? createStudent : updateStudent,
         {
             success: false,
@@ -42,7 +42,7 @@ const StudentForm = ({
     );
 
     const onSubmit = handleSubmit((data) => {
-        formAction({ ...data, img: img?.secure_url });
+        startTransition(() => formAction({ ...data, img: img?.secure_url }));
     });
 
     const router = useRouter();

@@ -15,11 +15,12 @@ import { Suspense } from "react"
 import { number } from "zod"
 
 const SingleStudentPage = async ({
-    params: { id },
+    params,
 }: {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 }) => {
     const { role } = await requirePageAccess("/list/students");
+    const { id } = await params;
 
     const student:
         (Student & {

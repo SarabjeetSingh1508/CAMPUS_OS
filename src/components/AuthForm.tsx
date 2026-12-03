@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { signIn, signUp } from "@/lib/auth-actions";
 
 function SubmitButton({ label }: { label: string }) {
@@ -15,7 +16,7 @@ function SubmitButton({ label }: { label: string }) {
 }
 
 export default function AuthForm({ signup = false }: { signup?: boolean }) {
-    const [state, action] = useFormState(signup ? signUp : signIn, { error: "" });
+    const [state, action] = useActionState(signup ? signUp : signIn, { error: "" });
     const fieldStyle = "rounded-md border border-gray-300 p-2 text-sm";
     return (
         <main className="flex min-h-screen items-center justify-center bg-lamaSkyLight p-4">

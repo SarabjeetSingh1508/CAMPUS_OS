@@ -50,7 +50,7 @@ export async function signIn(_state: AuthState, form: FormData): Promise<AuthSta
         return count ? createSession(tx, account.id) : null;
     });
     if (!session) return invalidLogin;
-    setSessionCookie(session);
+    await setSessionCookie(session);
     redirect(`/${account.role}`);
 }
 
@@ -85,7 +85,7 @@ export async function signUp(_state: AuthState, form: FormData): Promise<AuthSta
         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") return unavailable;
         throw error;
     }
-    setSessionCookie(session);
+    await setSessionCookie(session);
     redirect("/student");
 }
 

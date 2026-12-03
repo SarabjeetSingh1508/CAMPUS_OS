@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import InputField from "../InputField";
 import { Dispatch, SetStateAction, useEffect } from "react";
 import { ParentSchema, parentSchema } from "@/lib/formValidationSchema";
-import { useFormState } from "react-dom";
+import { startTransition, useActionState } from "react";
 import { createParent, updateParent } from "@/lib/actions";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
@@ -30,7 +30,7 @@ const ParentForm = ({
         resolver: zodResolver(parentSchema) as any,
     });
 
-    const [state, formAction] = useFormState(
+    const [state, formAction] = useActionState(
         type === "create" ? createParent : updateParent,
         {
             success: false,
@@ -39,7 +39,7 @@ const ParentForm = ({
     );
 
     const onSubmit = handleSubmit((data) => {
-        formAction(data);
+        startTransition(() => formAction(data));
     });
 
     const router = useRouter()
